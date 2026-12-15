@@ -1,0 +1,359 @@
+/*
+ Theme Name:  Fleurs d'orangers et chats errants - Oscars Short
+ Theme URI: https://www.koukaki.local
+ Author: Studio Koukaki
+ Author URI: https://www.koukaki.local
+ Template: foce
+ Description: Thème enfant à l'ocasion de la nomination aux Oscars Shorts
+ Version: 0.1
+ */
+ /*
+Theme Name: Fleurs d'orangers et chats errants - Thème Enfant
+Template: foce
+Version: 0.1
+*/
+
+@keyframes rotateFlower {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.story_article::after ,.site-footer ul::after , #oscars::after , #studio h2::before , #studio h2::after , .story__article::after , .story h2::after{
+    animation: rotateFlower 12s linear infinite !important;
+    transform-origin: center !important;
+}
+
+.story_article::after {
+    animation: rotateFlower 10s linear infinite !important;
+    transform-origin: center center !important;
+}
+
+.oscars-banner {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    margin: 50px auto !important; /* Centré au milieu en bas */
+    padding: 20px !important;
+    width: 600px !important;
+    min-height: 150px !important;
+    background-image: url('assets/Rectangle-oscars.png') !important;
+    background-size: 100% 100% !important;
+    background-repeat: no-repeat !important;
+}
+
+.oscars-banner p {
+    color: #FFF5E9 !important;
+    font-family: 'Quicksand', sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 32px !important; /* Taille réduite pour être plus lisible */
+    line-height: 1.2 !important;
+    letter-spacing: -2% !important;
+    text-align: center !important;
+    margin: 0 !important;
+}
+
+/* On définit l'animation */
+
+@keyframes rotation {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* On l'applique à la fleur */
+
+.site-footer::before {
+    animation: rotation 10s linear infinite !important;
+    transform-origin: center center !important;
+}
+
+@keyframes nuage-move {
+    0% {
+        transform: translateX(-100px); /* Position de départ */
+    }
+    100% {
+        transform: translateX(100vw); /* Position finale hors de l'écran */
+    }
+}
+
+/* La section "place" doit avoir un positionnement relatif pour servir de repère */
+
+#place {
+    position: relative;
+    overflow: hidden; /* Important pour que le nuage disparaisse proprement */
+}
+
+.nuage-anime {
+    position: absolute; /* Il sort du flux */
+    top: 20px;          /* Ajuste la hauteur */
+    z-index: 0;         /* Le place derrière le texte et les autres éléments */
+    animation: bouger-nuage 20s linear infinite;
+    pointer-events: none; /* Empêche de cliquer sur le nuage par erreur */
+}
+
+@keyframes bouger-nuage {
+    0% { left: -200px; }
+    100% { left: 100%; }
+}
+
+.nuage-class {
+    animation: nuage-move 20s linear infinite; /* 20s pour la durée*/
+    position: absolute; /* Le positionner librement */
+    top: 50px; /* Position verticale */
+}
+
+.oscars-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px; /* Espace entre le texte et l'image */
+    padding: 20px;
+
+    img {
+        max-width: 150px; /* Ajuste la taille selon ton besoin */
+        height: auto;
+    }
+}
+
+#characters {
+    padding: 50px 0;
+    overflow: hidden !important;
+}
+
+/* Le conteneur principal de Swiper prend toute la largeur */
+
+.swiper {
+    width: 100% !important;
+    padding-top: 50px !important;
+    padding-bottom: 50px !important;
+}
+
+.swiper-slide {
+    background-position: center;
+    background-size: cover;
+    width: 320px !important;
+    height: auto !important;
+    text-align: center;
+}
+
+.swiper-slide img {
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+    object-fit: contain;
+}
+
+/* Style simple pour les noms des chats sous les photos */
+.swiper-slide figcaption {
+    margin-top: 15px;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+#characters {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100% !important;
+    clear: both !important;
+    float: none !important;
+}
+
+#characters h3,
+.characters-title h3 {
+    text-align: left !important;
+    padding-left: 10% !important; /* Aligné avec le texte de l'histoire */
+    margin-bottom: 40px !important;
+    float: none !important;
+    display: block !important;
+}
+
+.swiper,
+.mySwiper {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100% !important;
+    margin-top: 30px !important;
+    clear: both !important;
+}
+
+.swiper-wrapper {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    visibility: visible !important;
+}
+
+.swiper-slide {
+    display: block !important;
+    visibility: visible !important;
+    width: 280px !important; /* Largeur d'un chat */
+    text-align: center !important;
+    flex-shrink: 0 !important;
+}
+
+.swiper-slide img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+#characters .characters-title,
+#characters .main-character {
+    width: 100% !important;
+    text-align: left !important;
+    display: block !important;
+    float: none !important;
+    padding-left: 0 !important;
+    margin-left: -6% !important;
+    margin-bottom: 30px !important;
+    position: relative !important;
+}
+
+#characters h3,
+.characters-title h3,
+#characters .main-character h3 {
+    text-align: left !important;
+    display: inline-block !important;
+    float: none !important;
+    margin: 0 !important;
+}
+
+.big-cloud, .little-cloud {
+    transition: transform 0.1s ease-out !important;
+    will-change: transform;
+}
+
+#oscars {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1100px;
+    margin: 60px auto 0 auto;
+    padding: 0 5%;
+    position: relative;
+    z-index: 1;
+}
+
+#studio::before,
+.section-studio::before,
+img[src*="flower"],
+.story h2::after {
+    z-index: 999 !important;
+}
+
+/* Le fond orange reste inchangé */
+
+#oscars .oscars-title {
+
+    flex: 1 !important;
+    max-width: 650px !important;
+    padding: 50px 60px !important;
+    background-image: url('assets/Rectangle-oscars.png') !important;
+    background-size: 100% 100% !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    box-sizing: border-box !important;
+}
+
+#oscars .oscars-title h3 {
+    font-size: 22px !important;
+    line-height: 1.5 !important;
+    text-align: left !important;
+    color: #FFF !important;
+    margin: 0 !important;
+    font-weight: bold !important;
+}
+
+#oscars .oscars-logo {
+    flex-shrink: 0 !important;
+    margin-left: 40px !important;
+}
+
+#oscars .oscars-logo img {
+    max-width: 220px !important;
+    height: auto !important;
+    display: block !important;
+}
+
+.fleur,
+.story_article::after,
+.story_article::before,
+
+#studio::after,
+#studio::before {
+    position: relative !important;
+    z-index: 9999 !important;
+}
+.oscars-banner,
+#oscars,
+.oscars-container {
+    position: relative !important;
+    z-index: 1 !important;
+}
+/* --- FLEUR BLANCHE TRANSFÉRÉE SUR LES OSCARS --- */
+
+#oscars::before {
+
+    content: url('../foce/assets/images/Sunflower.png') !important; /* Récupère l'image du thème parent */
+    position: absolute !important;
+    top: -50px !important;  /* Ajuste pour la faire chevaucher le coin orange */
+    left: -4em !important;   /* Ajuste pour la caler à gauche */
+    z-index: 9999 !important;
+    animation: rotation 10s linear infinite !important; /* Reprend l'animation définie plus haut */
+    transform-origin: center center !important;
+}
+
+/* --- FLEUR VIOLETTE PLACÉE SUR LES OSCARS --- */
+
+#oscars::after {
+    content: url('../foce/assets/images/orchid.png') !important;   /* Récupère l'image du thème parent */
+    position: absolute !important;
+    top: -20px !important;  /* Ajuste pour la caler en hauteur */
+    right: -20em !important;  /* Ajuste pour la caler à droite */
+    z-index: 9999 !important;
+}
+
+.site-footer::before,
+.site-footer::after {
+    display: none !important;
+    content: none !important;
+}
+
+#place {
+    position: relative;
+    overflow: hidden;
+}
+
+.cloud {
+    position: absolute;
+    top: 70px;
+    right: -120px;
+    width: 620px;
+    z-index: 0;
+    pointer-events: none;
+    transition: transform 0.1s linear;
+}
+
+#place div {
+    position: relative;
+    z-index: 2;
+}
+
+.cloud {
+    transition: transform 1s ease-out;
+}
+
+.cloud.move {
+    transform: translateX(-120px);
+}
